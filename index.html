@@ -405,6 +405,7 @@ function done(){say("Séance terminée. Bien joué.");var pm=progReps();sv("fl_s
     if(S.prog&&S.pn<24)S.pn++;sv("fl_set",S);H.push({d:new Date().toISOString(),m:plan.mins,g:S.goal,sec:Math.round((Date.now()-run.t0)/1000),md:S.mode,rd:plan.rounds,pl:plan.lbl,ex:plan.ex.map(function(e){return {n:e.n,r:e.reps||0,s:e.s||0}}),lg:run.log,nt:(document.getElementById("nt")||{}).value||""});H=H.slice(-200);sv("fl_hist",H);
     home()}});
 }
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 (S.tested?home:test)();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
